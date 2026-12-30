@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>단계별로 옮기기 시험</title>
+<style>
+  :root { --ink:#1c2430; --sub:#5a6675; --line:#d9dfe6; --bg:#f4f6f8; --main:#0b6b4f; --soft:#eaf5f1; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; word-break:keep-all; }
+  main { max-width:620px; margin:0 auto; padding:20px 16px 60px; }
+  body.beside main { margin-left:0; max-width:min(620px, 48vw); }
+  .badge { display:inline-block; background:#fdecd8; color:#8a3b12; border-radius:6px; padding:2px 10px; font-size:15px; font-weight:600; }
+  h1 { font-size:24px; line-height:1.4; margin:10px 0 14px; } h2 { font-size:24px; line-height:1.4; margin:0 0 8px; } h3 { font-size:19px; margin:26px 0 8px; }
+  p { margin:0 0 12px; } .sub { color:var(--sub); font-size:16px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; margin-top:16px; }
+  button { font:inherit; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); padding:10px 14px; min-height:46px; cursor:pointer; }
+  button:focus-visible { outline:3px solid #7cc4ad; outline-offset:2px; }
+  .big { width:100%; background:var(--main); border-color:var(--main); color:#fff; font-size:21px; font-weight:700; min-height:62px; }
+  .big:disabled { opacity:.5; }
+  .plain { border:0; background:none; color:var(--sub); text-decoration:underline; padding:8px; font-size:16px; }
+  kbd { font:inherit; font-weight:700; background:#fff; border:1px solid #b9c3cd; border-bottom-width:3px; border-radius:6px; padding:1px 9px; }
+  .count { color:var(--main); font-weight:700; margin:0 0 4px; }
+  .do { font-size:21px; margin:12px 0 16px; }
+  /* 네이버 글쓰기 화면의 어디를 눌러야 하는지 보여 주는 그림 */
+  .map { border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:14px 0 18px; font-size:15px; color:#8b96a3; text-align:center; }
+  .map div { padding:12px; border:3px solid transparent; }
+  .map .top { background:#f0f3f5; text-align:right; padding:8px 12px; }
+  .map .pub { display:inline-block; border:3px solid transparent; border-radius:6px; padding:1px 10px; }
+  .map .body { min-height:96px; border-top-color:var(--line); }
+  .map .on { border-color:var(--main); background:var(--soft); color:var(--main); font-weight:700; border-radius:6px; }
+  a.big { display:flex; align-items:center; justify-content:center; border-radius:10px; text-decoration:none; }
+  .ask button { display:block; width:100%; margin-top:10px; text-align:left; }
+  #preview img { display:block; width:100%; max-width:260px; border-radius:8px; margin:8px 0 14px; }
+  fieldset { border:0; padding:0; margin:0 0 16px; } legend { font-weight:600; padding:0; margin-bottom:4px; }
+  label { display:block; padding:5px 0; } input[type=radio] { width:20px; height:20px; vertical-align:-3px; margin-right:6px; }
+  .bar { display:flex; gap:6px; margin:14px 0 0; } .bar i { flex:1; height:7px; border-radius:4px; background:var(--line); } .bar i.on { background:var(--main); }
+  .text { white-space:pre-line; background:var(--bg); border-radius:10px; padding:14px; margin:0 0 14px; font-size:16px; }
+  .photos { display:flex; gap:10px; margin:0 0 6px; } .photos img { width:calc(50% - 5px); max-width:150px; border-radius:8px; }
+  .part { display:flex; gap:10px; align-items:baseline; margin:20px 0 10px; font-weight:700; } .part b { flex:none; width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%; background:var(--soft); color:var(--main); }
+  .nav { display:flex; justify-content:space-between; margin-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">시험용 · 등록하지 마세요</span>
+  <div class="bar" id="bar"></div>
+  <section id="step"></section>
+  <div class="nav"><button id="prev" class="plain" type="button">이전</button><button id="next" type="button">다 했어요, 다음</button></div>
+</main>
+<script>
+const title = "[시험용] 사무실 정기청소 맡기기 전에 정해 두면 좋은 것들";
+const parts = [
+  { text: "[시험용 견본] 옮기기 시험에 쓰는 글입니다.\n\n사무실 정기청소를 처음 맡기려면 무엇부터 정해야 할지 막막할 수 있습니다. 먼저 업무 공간만 맡길지, 회의실과 탕비실, 화장실, 복도까지 맡길지 나눕니다.", photos: [1, 2] },
+  { text: "공간을 정했으면 주기를 정합니다. 사람이 많이 드나드는 입구와 탕비실은 자주, 창틀처럼 천천히 더러워지는 곳은 간격을 넓게 잡을 수 있습니다.", photos: [3, 4] },
+  { text: "쓰레기를 어디에 내놓을지도 정해 두면 좋습니다. 건물마다 배출 장소와 요일이 다르므로 관리실에 먼저 확인합니다.", photos: [5, 6] },
+  { text: "엔제이클린은 경기 광주, 용인, 성남에서 사무실과 상가, 빌라 청소를 합니다.\n무료 견적 문의: 010-5556-6602", photos: [] },
+];
+const colors = ["#0b6b4f", "#1d4e89", "#8a3b12", "#5b3a8c", "#3f4a56", "#7a6a12"];
+const android = /Android/i.test(navigator.userAgent);
+// 네이버 모바일 블로그의 "글쓰기" 버튼이 쓰는 앱 주소(2026-12-29 확인). 새 글이 열리므로 첫 단계에서만 쓴다.
+const writeUrl = android
+  ? "intent://postform?version=6&editorVersion=3#Intent;scheme=naverblog2;package=com.nhn.android.blog;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end"
+  : "naverblog2://postform?version=6&editorVersion=3";
+const back = android ? "네이버 블로그 앱으로 돌아가" : "화면 맨 아래 막대를 옆으로 밀어 네이버 블로그로 돌아가";
+
+const draw = (n) => new Promise((done) => {
+  const c = Object.assign(document.createElement("canvas"), { width: 1200, height: 900 }); const g = c.getContext("2d");
+  g.fillStyle = colors[n - 1]; g.fillRect(0, 0, 1200, 900);
+  g.fillStyle = "#fff"; g.font = "bold 360px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(n, 600, 470);
+  c.toBlob((b) => done(new File([b], `${n}.jpg`, { type: "image/jpeg" })), "image/jpeg", 0.9);
+});
+
+const steps = [
+  { html: () => `<p class="count">준비</p><h2>사진을 앨범에 저장</h2><button class="big" data-do="save">사진 6장 저장</button>
+      <p class="sub" style="margin-top:12px" role="status">${android ? "저장된 사진은 갤러리에 있습니다." : "목록에서 <b>6개의 이미지 저장</b>을 누르세요. <b>네이버 블로그는 누르지 마세요.</b>"}</p>` },
+  { html: () => `<p class="count">제목</p><h2>제목 넣기</h2><p class="text">${title}</p><button class="big" data-do="title">제목 복사하고 네이버 열기</button>
+      <p class="sub" style="margin-top:12px" role="status">제목 칸을 길게 눌러 <b>붙여넣기</b>를 하고 돌아오세요.</p>` },
+  ...parts.map((p, i) => ({ part: p, html: () => `<p class="count">본문 ${i + 1} / ${parts.length}</p>
+      <p class="part"><b>1</b>글을 복사해 본문 맨 끝에 붙여넣기</p><p class="text">${p.text}</p><button class="big" data-do="text">글 복사</button>
+      <p class="sub" style="margin-top:12px" role="status">복사한 뒤 ${back} 붙여넣으세요.</p>
+      ${p.photos.length ? `<p class="part"><b>2</b>이어서 사진 버튼을 눌러 이 ${p.photos.length}장 넣기</p><div class="photos">${p.photos.map((n) => `<img src="${urls[n - 1]}" alt="사진 ${n}">`).join("")}</div>` : ""}` })),
+  { html: () => `<h2>끝났습니다</h2><p>네이버에서 글을 위에서부터 읽어 보세요. 실제로는 여기서 <b>등록</b>을 누르면 됩니다.</p><p><b>지금은 시험이니 등록하거나 저장하지 말고 닫아 주세요.</b></p>` },
+];
+let files = [], urls = [];
+// 앱을 오가는 사이 브라우저가 화면을 다시 불러와도 하던 단계에서 이어지게 한다.
+let at = Math.min(Number(sessionStorage.getItem("step")) || 0, steps.length - 1);
+const $ = (id) => document.getElementById(id);
+const render = () => {
+  sessionStorage.setItem("step", at);
+  $("bar").innerHTML = steps.map((_, i) => `<i class="${i <= at ? "on" : ""}"></i>`).join("");
+  $("step").innerHTML = steps[at].html();
+  $("prev").style.visibility = at ? "visible" : "hidden"; $("next").hidden = at === steps.length - 1;
+  scrollTo(0, 0);
+};
+const act = {
+  save: async () => {
+    if (!android && navigator.canShare?.({ files })) return navigator.share({ files });
+    for (const [i, url] of urls.entries()) { Object.assign(document.createElement("a"), { href: url, download: `${i + 1}.jpg` }).click(); await new Promise((r) => setTimeout(r, 300)); }
+  },
+  title: async () => { await navigator.clipboard.writeText(title); location.href = writeUrl; },
+  text: () => navigator.clipboard.writeText(steps[at].part.text),
+};
+$("step").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-do]"); if (!button) return;
+  const label = button.textContent;
+  try { await act[button.dataset.do](); button.textContent = button.dataset.do === "save" ? label : "복사했습니다 ✓"; setTimeout(() => { button.textContent = label; }, 2500); }
+  catch (e) { if (e.name !== "AbortError") button.textContent = `안 됐습니다 (${e.name})`; }
+});
+$("next").addEventListener("click", () => { at++; render(); });
+$("prev").addEventListener("click", () => { at--; render(); });
+Promise.all(colors.map((_, i) => draw(i + 1))).then((f) => { files = f; urls = f.map((x) => URL.createObjectURL(x)); render(); });
+</script>
+</body>
+</html>

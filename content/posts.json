@@ -1,0 +1,38 @@
+[
+  {
+    "publishedAt": "2026-06-13",
+    "title": "청소전문업체",
+    "url": "https://blog.naver.com/i_like_clean/224314681392",
+    "type": "소개",
+    "region": null,
+    "service": null,
+    "photoIds": []
+  },
+  {
+    "publishedAt": "2026-06-16",
+    "title": "광주 빌라 계단청소, 4층 건물 정기관리 현장 소개",
+    "url": "https://blog.naver.com/i_like_clean/224318139640",
+    "type": "현장",
+    "region": "경기 광주",
+    "service": "빌라 계단청소",
+    "photoIds": []
+  },
+  {
+    "publishedAt": "2026-06-18",
+    "title": "광주 빌라 청소, 계단부터 엘리베이터까지 꼼꼼하게 관리한 현장 후기",
+    "url": "https://blog.naver.com/i_like_clean/224319912229",
+    "type": "현장",
+    "region": "경기 광주",
+    "service": "빌라 계단청소",
+    "photoIds": []
+  },
+  {
+    "publishedAt": "2026-10-27",
+    "title": "용인 기흥구 빌라 정기청소, 계단청소부터 분리수거까지 꼼꼼하게 관리합니다",
+    "url": "https://blog.naver.com/i_like_clean/224455954992",
+    "type": "현장",
+    "region": "용인 기흥구",
+    "service": "빌라 정기청소",
+    "photoIds": []
+  }
+]

@@ -1,0 +1,26 @@
+# 고객 건물이 찍힌 시험용 사진과 실행 결과
+photos/
+runs/
+
+# 비밀값
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# 로컬 서버 데이터 (Cloudflare Wrangler)
+.wrangler/
+
+# 개인 설정·훅 상태 (Claude Code)
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/.state/
+.playwright-mcp/
+
+# 의존성·빌드 산출물
+node_modules/
+dist/
+
+# OS
+.DS_Store

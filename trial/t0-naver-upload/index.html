@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>네이버에 올리기 시험</title>
+<style>
+  :root { --ink:#1c2430; --sub:#5a6675; --line:#d9dfe6; --bg:#f4f6f8; --main:#0b6b4f; --soft:#eaf5f1; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; word-break:keep-all; }
+  main { max-width:620px; margin:0 auto; padding:20px 16px 60px; }
+  body.beside main { margin-left:0; max-width:min(620px, 48vw); }
+  .badge { display:inline-block; background:#fdecd8; color:#8a3b12; border-radius:6px; padding:2px 10px; font-size:15px; font-weight:600; }
+  h1 { font-size:24px; line-height:1.4; margin:10px 0 14px; } h2 { font-size:24px; line-height:1.4; margin:0 0 8px; } h3 { font-size:19px; margin:26px 0 8px; }
+  p { margin:0 0 12px; } .sub { color:var(--sub); font-size:16px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; margin-top:16px; }
+  button { font:inherit; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); padding:10px 14px; min-height:46px; cursor:pointer; }
+  button:focus-visible { outline:3px solid #7cc4ad; outline-offset:2px; }
+  .big { width:100%; background:var(--main); border-color:var(--main); color:#fff; font-size:21px; font-weight:700; min-height:62px; }
+  .big:disabled { opacity:.5; }
+  .plain { border:0; background:none; color:var(--sub); text-decoration:underline; padding:8px; font-size:16px; }
+  kbd { font:inherit; font-weight:700; background:#fff; border:1px solid #b9c3cd; border-bottom-width:3px; border-radius:6px; padding:1px 9px; }
+  .count { color:var(--main); font-weight:700; margin:0 0 4px; }
+  .do { font-size:21px; margin:12px 0 16px; }
+  /* 네이버 글쓰기 화면의 어디를 눌러야 하는지 보여 주는 그림 */
+  .map { border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:14px 0 18px; font-size:15px; color:#8b96a3; text-align:center; }
+  .map div { padding:12px; border:3px solid transparent; }
+  .map .top { background:#f0f3f5; text-align:right; padding:8px 12px; }
+  .map .pub { display:inline-block; border:3px solid transparent; border-radius:6px; padding:1px 10px; }
+  .map .body { min-height:96px; border-top-color:var(--line); }
+  .map .on { border-color:var(--main); background:var(--soft); color:var(--main); font-weight:700; border-radius:6px; }
+  #preview img { display:block; width:100%; max-width:260px; border-radius:8px; margin:8px 0 14px; }
+  fieldset { border:0; padding:0; margin:0 0 16px; } legend { font-weight:600; padding:0; margin-bottom:4px; }
+  label { display:block; padding:5px 0; } input[type=radio] { width:20px; height:20px; vertical-align:-3px; margin-right:6px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">시험용</span>
+
+  <div id="start">
+    <h1 id="title"></h1>
+    <button id="upload" class="big" type="button" disabled>네이버에 올리기</button>
+    <section><div id="preview"></div><p id="tags" class="sub"></p></section>
+  </div>
+
+  <section id="step" hidden aria-live="polite">
+    <p class="count" id="count"></p>
+    <h2 id="stepTitle"></h2>
+    <div class="map" id="map" aria-hidden="true">
+      <div class="top"><span class="pub" data-at="publish">발행</span></div>
+      <div data-at="title">제목</div>
+      <div class="body" data-at="body">본문</div>
+    </div>
+    <p class="do" id="do"></p>
+    <button id="next" class="big" type="button"></button>
+    <p style="text-align:center;margin:8px 0 0">
+      <button id="again" class="plain" type="button">안 들어가요. 다시 복사하기</button>
+      <button id="back" class="plain" type="button">이전</button>
+    </p>
+    <p id="message" class="sub" role="status"></p>
+  </section>
+
+  <section id="done" hidden>
+    <h2>수고하셨습니다</h2>
+    <form id="result"></form>
+    <button id="copyResult" class="big" type="button">결과 복사</button>
+    <p id="copied" class="sub" role="status"></p>
+    <p style="text-align:center"><button id="restart" class="plain" type="button">처음부터 다시</button></p>
+  </section>
+</main>
+
+<script>
+const post = {
+  title: "[시험용] 사무실 정기청소 맡기기 전에 정해 두면 좋은 5가지",
+  tags: ["사무실청소", "사무실정기청소", "건물정기청소", "상가청소", "엔제이클린"],
+  blocks: [
+    ["p", "[시험용 견본] 옮기기 시험에 쓰는 글입니다. 비공개로만 발행하고, 확인한 뒤 삭제하세요."],
+    ["p", "사무실 정기청소를 처음 맡기려면 무엇부터 정해야 할지 막막할 수 있습니다. 견적을 문의하기 전에 정해 두면 좋은 다섯 가지를 정리했습니다."],
+    ["h", "1. 청소할 공간"],
+    ["p", "업무 공간만 맡길지, 회의실과 탕비실, 화장실, 복도까지 맡길지 먼저 나눕니다. **공간 목록이 있으면** 견적을 비교하기 쉽습니다."],
+    ["img", 1],
+    ["h", "2. 청소 주기"],
+    ["p", "사람이 많이 드나드는 입구와 탕비실은 자주, 창틀처럼 천천히 더러워지는 곳은 간격을 넓게 잡는 식으로 나눌 수 있습니다."],
+    ["img", 2],
+    ["h", "3. 청소 시간"],
+    ["p", "업무 시간 전, 업무 중, 퇴근 후 가운데 언제가 좋은지 정합니다. 퇴근 후라면 출입 방법도 함께 정해야 합니다."],
+    ["img", 3],
+    ["h", "4. 쓰레기와 분리수거"],
+    ["p", "쓰레기를 어디까지 모으고 어디에 내놓을지 정합니다. **건물마다 배출 장소와 요일이 다르므로** 관리실에 먼저 확인합니다."],
+    ["img", 4],
+    ["h", "5. 손대면 안 되는 곳"],
+    ["p", "서류가 놓인 책상, 전산 장비, 잠긴 방처럼 청소하지 않을 곳을 미리 알려 주면 서로 편합니다."],
+    ["img", 5],
+    ["h", "문의 안내"],
+    ["p", "엔제이클린은 경기 광주, 용인, 성남에서 사무실과 상가, 빌라 청소를 합니다. 무료 견적 문의: 010-5556-6602"],
+  ],
+};
+
+const $ = (id) => document.getElementById(id);
+const log = [];
+const note = (step, value) => log.push(`${step}: ${value}`);
+
+// 네이버가 불러올 수 있어야 해서 공개 주소가 필요하다. 시험에서는 번호만 그려 주는 공개 이미지 서비스를 쓴다.
+// 실제 서비스에서는 우리 서버의 사진 주소로 바꾼다.
+const colors = ["0b6b4f", "1d4e89", "8a3b12", "5b3a8c", "3f4a56"];
+const photoUrl = (n) => `https://placehold.co/900x1200/${colors[n - 1]}/white.jpg?text=${n}`;
+
+const rich = (t) => t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const plain = (t) => t.replace(/\*\*/g, "");
+const bodyHtml = () => post.blocks.map(([k, v]) =>
+  k === "h" ? `<p><br></p><h2>${v}</h2>` : k === "img" ? `<p><img src="${photoUrl(v)}" alt="시험용 사진 ${v}"></p>` : `<p>${rich(v)}</p>`).join("");
+const bodyText = () => post.blocks.filter(([k]) => k !== "img").map(([, v]) => plain(v)).join("\n\n");
+const tagText = () => post.tags.map((t) => "#" + t).join(" ");
+
+const copyRich = () => navigator.clipboard.write([new ClipboardItem({
+  "text/html": new Blob([bodyHtml()], { type: "text/html" }),
+  "text/plain": new Blob([bodyText()], { type: "text/plain" }),
+})]);
+const copyText = (t) => navigator.clipboard.writeText(t);
+
+const paste = /Mac/.test(navigator.userAgent) ? "<kbd>⌘</kbd> + <kbd>V</kbd>" : "<kbd>Ctrl</kbd> + <kbd>V</kbd>";
+const steps = [
+  { at: "body", title: "본문 넣기", copy: copyRich, next: "들어갔어요. 다음",
+    text: `옆의 네이버 창에서 <b>본문</b>을 누르고 ${paste}<br>글과 사진이 한 번에 들어갑니다.` },
+  { at: "title", title: "제목 넣기", copy: () => copyText(post.title), next: "들어갔어요. 다음",
+    text: `네이버 창에서 <b>제목</b>을 누르고 ${paste}` },
+  { at: "publish", title: "비공개로 발행하기", next: "발행했어요",
+    text: "네이버 창 오른쪽 위의 <b>발행</b>을 누르고, 공개 설정을 <b>비공개</b>로 바꾼 뒤 발행합니다. 시험이라 비공개로 합니다." },
+];
+let current = 0;
+
+// 다음 단계로 넘어가는 클릭에서 그 단계에 필요한 것을 함께 복사한다. 복사만 하는 버튼을 따로 누르지 않게 하기 위해서다.
+async function show(n) {
+  current = n;
+  const s = steps[n];
+  $("start").hidden = true; $("done").hidden = true; $("step").hidden = false;
+  $("count").textContent = `${steps.length}단계 중 ${n + 1}단계`;
+  $("stepTitle").textContent = s.title;
+  $("do").innerHTML = s.text;
+  $("next").textContent = s.next;
+  $("again").hidden = !s.copy;
+  $("back").hidden = n === 0;
+  document.querySelectorAll("#map [data-at]").forEach((el) => el.classList.toggle("on", el.dataset.at === s.at));
+  await copyCurrent();
+}
+async function copyCurrent() {
+  const s = steps[current];
+  $("message").textContent = "";
+  if (!s.copy) return;
+  try { await s.copy(); note(`${s.title} 복사`, "성공"); }
+  catch (e) { note(`${s.title} 복사`, `실패 (${e.name})`); $("message").textContent = "복사하지 못했습니다. '다시 복사하기'를 눌러 주세요."; }
+}
+function openNaver() {
+  const half = Math.floor(screen.availWidth / 2);
+  const win = window.open("https://blog.naver.com/GoBlogWrite.naver", "naverWrite",
+    `popup,width=${half},height=${screen.availHeight},left=${screen.availLeft + half},top=0`);
+  note("글쓰기 창", win ? "열림" : "차단됨");
+  document.body.classList.toggle("beside", !!win);
+  if (!win) $("message").textContent = "네이버 창이 막혔습니다. 주소창 옆의 팝업 차단을 풀고 다시 눌러 주세요.";
+}
+
+$("upload").addEventListener("click", async () => { await show(0); openNaver(); scrollTo(0, 0); });
+$("next").addEventListener("click", () => {
+  if (current < steps.length - 1) return show(current + 1);
+  $("step").hidden = true; $("done").hidden = false;
+});
+$("again").addEventListener("click", async () => {
+  await copyCurrent();
+  if (!$("message").textContent) $("message").textContent = "다시 복사했습니다. 네이버 창에 붙여넣어 주세요.";
+});
+$("back").addEventListener("click", () => show(current - 1));
+$("restart").addEventListener("click", () => location.reload());
+
+const questions = [
+  ["혼자 끝냄", "화면만 보고 끝까지 할 수 있었나요?", ["네", "막힌 곳이 있었음"]],
+  ["발행 후 사진", "발행한 글에 사진 5장이 보이나요?", ["모두 보임", "일부만 보임", "안 보임"]],
+  ["휴대폰에서", "그 글을 휴대폰에서 열어도 사진이 보이나요?", ["모두 보임", "안 보임", "확인 안 함"]],
+];
+$("result").innerHTML = questions.map(([id, q, options]) =>
+  `<fieldset><legend>${q}</legend>${options.map((o) => `<label><input type="radio" name="${id}" value="${o}">${o}</label>`).join("")}</fieldset>`).join("");
+$("result").addEventListener("submit", (e) => e.preventDefault());
+$("copyResult").addEventListener("click", async () => {
+  const data = new FormData($("result"));
+  const text = ["[옮기기 시험 결과]", ...questions.map(([id]) => `${id}: ${data.get(id) || "답 안 함"}`), "---", ...log, navigator.userAgent].join("\n");
+  try { await copyText(text); $("copied").textContent = "복사했습니다. 개발 대화창에 붙여넣어 주세요."; }
+  catch (e) { $("copied").textContent = `복사하지 못했습니다 (${e.name})`; }
+});
+
+$("title").textContent = post.title;
+$("tags").textContent = tagText();
+$("preview").innerHTML = post.blocks.map(([k, v]) =>
+  k === "h" ? `<h3>${v}</h3>` : k === "img" ? `<img src="${photoUrl(v)}" alt="시험용 사진 ${v}">` : `<p>${rich(v)}</p>`).join("");
+$("upload").disabled = false;
+</script>
+</body>
+</html>
